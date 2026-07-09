@@ -1,0 +1,20 @@
+{
+  "name": "elitefolio",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "cloudinary": "^2.10.0",
+    "framer-motion": "^12.42.2",
+    "mongoose": "^9.7.4",
+    "next": "14.2.5",
+    "nodemailer": "^9.0.3",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}
