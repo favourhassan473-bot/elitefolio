@@ -1,4 +1,4 @@
-﻿import React, { useState } from "react";
+import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import useIsMobile from "../hooks/useIsMobile";
 
@@ -10,11 +10,22 @@ const links = [
   { label: "Contact", id: "contact" },
 ];
 
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
 export default function Navbar() {
   const isMobile = useIsMobile();
   const [open, setOpen] = useState(false);
 
-  const handleClick = () => setOpen(false);
+  const handleClick = (e, id) => {
+    e.preventDefault();
+    setOpen(false);
+    setTimeout(() => scrollToSection(id), 100);
+  };
 
   if (isMobile) {
     return (
@@ -34,7 +45,12 @@ export default function Navbar() {
               transition={{ duration: 0.25 }}
             >
               {links.map((link) => (
-                <a key={link.id} href={"#" + link.id} style={styles.dropdownLink} onClick={handleClick}>
+                
+                  key={link.id}
+                  href={"#" + link.id}
+                  style={styles.dropdownLink}
+                  onClick={(e) => handleClick(e, link.id)}
+                >
                   {link.label}
                 </a>
               ))}
@@ -49,7 +65,12 @@ export default function Navbar() {
     <nav style={styles.nav}>
       <div style={styles.links}>
         {links.map((link) => (
-          <a key={link.id} href={"#" + link.id} style={styles.link}>
+          
+            key={link.id}
+            href={"#" + link.id}
+            style={styles.link}
+            onClick={(e) => handleClick(e, link.id)}
+          >
             {link.label}
           </a>
         ))}
