@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+﻿import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import useIsMobile from "../hooks/useIsMobile";
 
-const links = [
+var links = [
   { label: "About", id: "about" },
   { label: "Skills", id: "skills" },
   { label: "Certificates", id: "certificates" },
@@ -11,29 +11,49 @@ const links = [
 ];
 
 function scrollToSection(id) {
-  const el = document.getElementById(id);
+  var el = document.getElementById(id);
   if (el) {
     el.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 }
 
 export default function Navbar() {
-  const isMobile = useIsMobile();
-  const [open, setOpen] = useState(false);
+  var isMobile = useIsMobile();
+  var openState = useState(false);
+  var open = openState[0];
+  var setOpen = openState[1];
 
-  const handleClick = (e, id) => {
+  function handleClick(e, id) {
     e.preventDefault();
     setOpen(false);
-    setTimeout(() => scrollToSection(id), 100);
-  };
+    setTimeout(function () {
+      scrollToSection(id);
+    }, 100);
+  }
 
   if (isMobile) {
     return (
       <nav style={styles.navMobile}>
-        <button style={styles.hamburger} onClick={() => setOpen(!open)} aria-label="Menu">
-          <span style={{ ...styles.bar, transform: open ? "rotate(45deg) translate(5px, 5px)" : "none" }} />
+        <button
+          style={styles.hamburger}
+          onClick={function () {
+            setOpen(!open);
+          }}
+          aria-label="Menu"
+        >
+          <span
+            style={{
+              ...styles.bar,
+              transform: open ? "rotate(45deg) translate(5px, 5px)" : "none",
+            }}
+          />
           <span style={{ ...styles.bar, opacity: open ? 0 : 1 }} />
-          <span style={{ ...styles.bar, transform: open ? "rotate(-45deg) translate(5px, -5px)" : "none" }} />
+          <span
+            style={{
+              ...styles.bar,
+              transform: open ? "rotate(-45deg) translate(5px, -5px)" : "none",
+            }}
+          />
         </button>
         <AnimatePresence>
           {open && (
@@ -44,16 +64,20 @@ export default function Navbar() {
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.25 }}
             >
-              {links.map((link) => (
-                
-                  key={link.id}
-                  href={"#" + link.id}
-                  style={styles.dropdownLink}
-                  onClick={(e) => handleClick(e, link.id)}
-                >
-                  {link.label}
-                </a>
-              ))}
+              {links.map(function (link) {
+                return (
+                  <a
+                    key={link.id}
+                    href={"#" + link.id}
+                    style={styles.dropdownLink}
+                    onClick={function (e) {
+                      handleClick(e, link.id);
+                    }}
+                  >
+                    {link.label}
+                  </a>
+                );
+              })}
             </motion.div>
           )}
         </AnimatePresence>
@@ -64,22 +88,26 @@ export default function Navbar() {
   return (
     <nav style={styles.nav}>
       <div style={styles.links}>
-        {links.map((link) => (
-          
-            key={link.id}
-            href={"#" + link.id}
-            style={styles.link}
-            onClick={(e) => handleClick(e, link.id)}
-          >
-            {link.label}
-          </a>
-        ))}
+        {links.map(function (link) {
+          return (
+            <a
+              key={link.id}
+              href={"#" + link.id}
+              style={styles.link}
+              onClick={function (e) {
+                handleClick(e, link.id);
+              }}
+            >
+              {link.label}
+            </a>
+          );
+        })}
       </div>
     </nav>
   );
 }
 
-const styles = {
+var styles = {
   nav: {
     display: "flex",
     justifyContent: "center",
